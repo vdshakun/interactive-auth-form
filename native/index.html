@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вход в аккаунт</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="auth">
+    <h1 class="auth__title">Вход в аккаунт</h1>
+
+    <form class="auth__form" id="login-form" novalidate>
+      <label class="field">
+        <span class="field__label">Email</span>
+        <input class="field__input" id="email" name="email" type="email"
+               placeholder="you@example.com" autocomplete="username">
+        <span class="field__error" id="email-error"></span>
+      </label>
+
+      <label class="field">
+        <span class="field__label">Пароль</span>
+        <input class="field__input" id="password" name="password" type="password"
+               placeholder="Минимум 8 символов" autocomplete="current-password">
+        <span class="field__error" id="password-error"></span>
+      </label>
+
+      <label class="checkbox">
+        <input type="checkbox" id="show-password">
+        <span>Показать пароль</span>
+      </label>
+
+      <button class="button" type="submit">Войти</button>
+      <p class="auth__status" id="status" role="status"></p>
+    </form>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
