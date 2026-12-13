@@ -1,0 +1,10 @@
+{
+  "name": "auth-form-with-infrastructure",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Интерактивная форма авторизации: нативные технологии + инфраструктура",
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
