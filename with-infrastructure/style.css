@@ -5,50 +5,88 @@
 
 /* ---------- 1. Переменные ---------- */
 :root {
-  --bg:        #0b1220;
-  --card:      #141d31;
-  --field-bg:  #0d1526;
-  --border:    #2a3550;
-  --text:      #e8ecf7;
-  --muted:     #8f9cba;
-  --accent:    #6c5ce7;
-  --accent-2:  #00cec9;
-  --danger:    #ff6b6b;
-  --radius:    18px;
+  --bg: #0b1220;
+  --card: #141d31;
+  --field-bg: #0d1526;
+  --border: #2a3550;
+  --text: #e8ecf7;
+  --muted: #8f9cba;
+  --accent: #6c5ce7;
+  --accent-2: #00cec9;
+  --danger: #ff6b6b;
+  --radius: 18px;
 }
 
 /* ---------- 2. Сброс: переопределяем стили нативных элементов ---------- */
 *,
 *::before,
-*::after { box-sizing: border-box; }
+*::after {
+  box-sizing: border-box;
+}
 
-body, h1, p, fieldset, legend, label { margin: 0; padding: 0; }
+body,
+h1,
+p,
+fieldset,
+legend,
+label {
+  margin: 0;
+  padding: 0;
+}
 
-h1 { font-size: inherit; font-weight: inherit; }   /* селектор по тегу */
-p  { line-height: inherit; }
-a  { color: inherit; text-decoration: none; }
-fieldset { border: 0; }
-legend { padding: 0; }
+h1 {
+  font-size: inherit;
+  font-weight: inherit;
+} /* селектор по тегу */
+p {
+  line-height: inherit;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+fieldset {
+  border: 0;
+}
+legend {
+  padding: 0;
+}
 
-button, input {
+button,
+input {
   font: inherit;
   color: inherit;
   background: none;
   border: 0;
 }
-button { cursor: pointer; }
+button {
+  cursor: pointer;
+}
 
 /* ---------- 3. Каркас страницы (flexbox) ---------- */
 body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
   font-size: 15px;
   color: var(--text);
   background:
-    radial-gradient(900px 500px at 15% -10%, rgba(108, 92, 231, .22), transparent),
-    radial-gradient(700px 500px at 95% 110%, rgba(0, 206, 201, .16), transparent),
+    radial-gradient(
+      900px 500px at 15% -10%,
+      rgba(108, 92, 231, 0.22),
+      transparent
+    ),
+    radial-gradient(
+      700px 500px at 95% 110%,
+      rgba(0, 206, 201, 0.16),
+      transparent
+    ),
     var(--bg);
 }
 
@@ -59,9 +97,9 @@ body::before {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  opacity: .5;
+  opacity: 0.5;
   background-image:
-    radial-gradient(2px 2px at 20px 30px,  #ffffff, transparent),
+    radial-gradient(2px 2px at 20px 30px, #ffffff, transparent),
     radial-gradient(2px 2px at 100px 80px, #cfe3ff, transparent),
     radial-gradient(1.5px 1.5px at 170px 40px, #ffffff, transparent),
     radial-gradient(2px 2px at 250px 150px, #cfe3ff, transparent),
@@ -69,11 +107,13 @@ body::before {
     radial-gradient(2px 2px at 310px 250px, #ffffff, transparent);
   background-size: 340px 300px;
   animation: snowfall 16s linear infinite;
-  transition: opacity .5s ease;
+  transition: opacity 0.5s ease;
 }
 
 @keyframes snowfall {
-  to { background-position: 0 600px; }
+  to {
+    background-position: 0 600px;
+  }
 }
 
 /* пасхалка: слово snow на клавиатуре выключает и включает снегопад */
@@ -97,21 +137,31 @@ body.snow-off::before {
 .logo {
   font-size: 15px;
   font-weight: 700;
-  letter-spacing: .02em;
-  opacity: .75;
-  transition: opacity .2s, color .2s;
+  letter-spacing: 0.02em;
+  opacity: 0.75;
+  transition:
+    opacity 0.2s,
+    color 0.2s;
 }
-.logo:hover { opacity: 1; color: var(--accent-2); }
+.logo:hover {
+  opacity: 1;
+  color: var(--accent-2);
+}
 
 .header-nav {
   display: flex;
   gap: 18px;
 }
 .header-nav__link {
-  opacity: .7;
-  transition: opacity .2s, color .2s;
+  opacity: 0.7;
+  transition:
+    opacity 0.2s,
+    color 0.2s;
 }
-.header-nav__link:hover { opacity: 1; color: var(--text); }
+.header-nav__link:hover {
+  opacity: 1;
+  color: var(--text);
+}
 
 .page-footer {
   position: relative;
@@ -120,22 +170,26 @@ body.snow-off::before {
   text-align: center;
   font-size: 12px;
   color: var(--muted);
-  opacity: .55;
+  opacity: 0.55;
 }
 
 /* пасхалка: подсказка выезжает при наведении */
 .page-footer__text {
   cursor: help;
-  transition: opacity .2s;
+  transition: opacity 0.2s;
 }
-.page-footer__text:hover { opacity: 1; }
+.page-footer__text:hover {
+  opacity: 1;
+}
 .page-footer__text::after {
   content: "пасхалка 🍬 ты нашёл конфетку";
   display: block;
   max-height: 0;
   overflow: hidden;
   opacity: 0;
-  transition: max-height .4s ease, opacity .3s ease;
+  transition:
+    max-height 0.4s ease,
+    opacity 0.3s ease;
 }
 .page-footer__text:hover::after {
   max-height: 40px;
@@ -160,20 +214,31 @@ body.snow-off::before {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, .5);
-  animation: card-in .6s ease-out both;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  animation: card-in 0.6s ease-out both;
 }
 
 @keyframes card-in {
-  from { opacity: 0; transform: translateY(26px) scale(.97); }
-  to   { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .login__title {
   font-size: 30px;
   font-weight: 700;
-  letter-spacing: -.01em;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent));
+  letter-spacing: -0.01em;
+  background: linear-gradient(
+    90deg,
+    var(--accent),
+    var(--accent-2),
+    var(--accent)
+  );
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -182,7 +247,9 @@ body.snow-off::before {
 }
 
 @keyframes shimmer {
-  to { background-position: 200% 0; }
+  to {
+    background-position: 200% 0;
+  }
 }
 
 .login__subtitle {
@@ -191,14 +258,16 @@ body.snow-off::before {
   color: var(--muted);
 }
 
-.login__form { margin-top: 26px; }
+.login__form {
+  margin-top: 26px;
+}
 
 /* ---------- 6. Вход через соцсети ---------- */
 .social__legend {
   margin-bottom: 12px;
   font-size: 12px;
   text-transform: uppercase;
-  letter-spacing: .1em;
+  letter-spacing: 0.1em;
   color: var(--muted);
 }
 
@@ -217,17 +286,26 @@ body.snow-off::before {
   font-size: 12px;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: rgba(255, 255, 255, .03);
-  transition: transform .2s, border-color .2s, background .2s, box-shadow .2s;
+  background: rgba(255, 255, 255, 0.03);
+  transition:
+    transform 0.2s,
+    border-color 0.2s,
+    background 0.2s,
+    box-shadow 0.2s;
 }
 .social__btn:hover {
   transform: translateY(-3px);
   border-color: var(--accent);
-  background: rgba(108, 92, 231, .12);
-  box-shadow: 0 10px 22px rgba(0, 0, 0, .35);
+  background: rgba(108, 92, 231, 0.12);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
 }
-.social__btn:active { transform: translateY(0) scale(.98); }
-.social__btn:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.social__btn:active {
+  transform: translateY(0) scale(0.98);
+}
+.social__btn:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+}
 
 .social__mark {
   display: grid;
@@ -241,11 +319,19 @@ body.snow-off::before {
 }
 
 /* селектор по атрибуту — фирменные цвета кнопок */
-.social__btn[data-provider="google"] .social__mark { background: #4285f4; }
-.social__btn[data-provider="vk"]     .social__mark { background: #0077ff; }
-.social__btn[data-provider="github"] .social__mark { background: #2d333b; }
+.social__btn[data-provider="google"] .social__mark {
+  background: #4285f4;
+}
+.social__btn[data-provider="vk"] .social__mark {
+  background: #0077ff;
+}
+.social__btn[data-provider="github"] .social__mark {
+  background: #2d333b;
+}
 
-.social__label { color: var(--muted); }
+.social__label {
+  color: var(--muted);
+}
 
 /* «или» с линиями по бокам */
 .login__divider {
@@ -255,7 +341,7 @@ body.snow-off::before {
   margin: 22px 0;
   font-size: 11px;
   text-transform: uppercase;
-  letter-spacing: .12em;
+  letter-spacing: 0.12em;
   color: var(--muted);
 }
 .login__divider::before,
@@ -267,16 +353,20 @@ body.snow-off::before {
 }
 
 /* ---------- 7. Поля ввода ---------- */
-.field { margin-bottom: 16px; }
+.field {
+  margin-bottom: 16px;
+}
 
 .field__label {
   display: block;
   margin-bottom: 7px;
   font-size: 13px;
   color: var(--muted);
-  transition: color .2s;
+  transition: color 0.2s;
 }
-.field:focus-within .field__label { color: var(--accent-2); }
+.field:focus-within .field__label {
+  color: var(--accent-2);
+}
 
 .field__input {
   width: 100%;
@@ -284,20 +374,31 @@ body.snow-off::before {
   background: var(--field-bg);
   border: 1px solid var(--border);
   border-radius: 12px;
-  transition: border-color .2s, box-shadow .25s, background .25s;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.25s,
+    background 0.25s;
 }
-.field__input::placeholder { color: #5b6883; }
-.field__input:hover { border-color: #3b4a6b; }
+.field__input::placeholder {
+  color: #5b6883;
+}
+.field__input:hover {
+  border-color: #3b4a6b;
+}
 .field__input:focus {
   outline: none;
   background: #101a2e;
   border-color: var(--accent);
-  box-shadow: 0 0 0 4px rgba(108, 92, 231, .18);
+  box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.18);
 }
 
 /* поле с кнопкой «Показать пароль» */
-.field__control { position: relative; }
-.field__control .field__input { padding-right: 100px; }
+.field__control {
+  position: relative;
+}
+.field__control .field__input {
+  padding-right: 100px;
+}
 
 .field__toggle {
   position: absolute;
@@ -308,24 +409,43 @@ body.snow-off::before {
   font-size: 12px;
   color: var(--muted);
   border-radius: 8px;
-  transition: color .2s, background .2s;
+  transition:
+    color 0.2s,
+    background 0.2s;
 }
-.field__toggle:hover { color: var(--text); background: rgba(255, 255, 255, .07); }
-.field__toggle:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 1px; }
+.field__toggle:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.07);
+}
+.field__toggle:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 1px;
+}
 
 /* состояние ошибки — класс добавит JS */
 .field__input--error {
   border-color: var(--danger);
-  box-shadow: 0 0 0 4px rgba(255, 107, 107, .14);
-  animation: shake .4s ease;
+  box-shadow: 0 0 0 4px rgba(255, 107, 107, 0.14);
+  animation: shake 0.4s ease;
 }
 
 @keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  20%      { transform: translateX(-7px); }
-  40%      { transform: translateX(6px); }
-  60%      { transform: translateX(-4px); }
-  80%      { transform: translateX(3px); }
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-7px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
 }
 
 .field__error {
@@ -335,7 +455,9 @@ body.snow-off::before {
   color: var(--danger);
   opacity: 0;
   transform: translateY(-4px);
-  transition: opacity .25s, transform .25s;
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
 }
 /* псевдокласс: показываем текст, только когда он есть */
 .field__error:not(:empty) {
@@ -363,9 +485,13 @@ body.snow-off::before {
   border: 1px solid var(--border);
   border-radius: 5px;
   cursor: pointer;
-  transition: background .2s, border-color .2s;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
 }
-.check__box:hover { border-color: #3b4a6b; }
+.check__box:hover {
+  border-color: #3b4a6b;
+}
 .check__box:checked {
   background: var(--accent);
   border-color: var(--accent);
@@ -381,7 +507,10 @@ body.snow-off::before {
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
 }
-.check__box:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.check__box:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+}
 
 .check__label {
   font-size: 13px;
@@ -393,19 +522,34 @@ body.snow-off::before {
   width: 100%;
   padding: 14px;
   font-weight: 600;
-  letter-spacing: .02em;
+  letter-spacing: 0.02em;
   color: #fff;
   border-radius: 12px;
-  background: linear-gradient(120deg, var(--accent), #8e7bff, var(--accent-2), var(--accent));
+  background: linear-gradient(
+    120deg,
+    var(--accent),
+    #8e7bff,
+    var(--accent-2),
+    var(--accent)
+  );
   background-size: 300% 100%;
-  transition: background-position .6s ease, transform .15s, box-shadow .25s, opacity .2s;
+  transition:
+    background-position 0.6s ease,
+    transform 0.15s,
+    box-shadow 0.25s,
+    opacity 0.2s;
 }
 .login__submit:hover {
   background-position: 100% 0;
-  box-shadow: 0 12px 28px rgba(108, 92, 231, .38);
+  box-shadow: 0 12px 28px rgba(108, 92, 231, 0.38);
 }
-.login__submit:active { transform: scale(.985); }
-.login__submit:disabled { opacity: .6; cursor: not-allowed; }
+.login__submit:active {
+  transform: scale(0.985);
+}
+.login__submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
 
 /* состояние загрузки — класс добавит JS */
 .login__submit--loading {
@@ -422,14 +566,16 @@ body.snow-off::before {
   width: 20px;
   height: 20px;
   margin: -10px 0 0 -10px;
-  border: 2px solid rgba(255, 255, 255, .35);
+  border: 2px solid rgba(255, 255, 255, 0.35);
   border-top-color: #fff;
   border-radius: 50%;
-  animation: spin .7s linear infinite;
+  animation: spin 0.7s linear infinite;
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* ---------- 10. Сообщение под формой (селектор по id) ---------- */
@@ -439,29 +585,57 @@ body.snow-off::before {
   font-size: 13px;
   text-align: center;
   color: var(--muted);
-  transition: color .25s;
+  transition: color 0.25s;
 }
-#form-message.is-error  { color: var(--danger); }
-#form-message.is-success { color: var(--accent-2); }
+#form-message.is-error {
+  color: var(--danger);
+}
+#form-message.is-success {
+  color: var(--accent-2);
+}
 
 /* ---------- 11. Адаптивность ---------- */
 /* планшет, портрет */
 @media (max-width: 768px) {
-  .page-header { padding: 16px 20px; }
-  .page-footer { padding: 16px 20px 22px; }
-  .login       { padding: 32px 26px; }
-  .login__title { font-size: 26px; }
+  .page-header {
+    padding: 16px 20px;
+  }
+  .page-footer {
+    padding: 16px 20px 22px;
+  }
+  .login {
+    padding: 32px 26px;
+  }
+  .login__title {
+    font-size: 26px;
+  }
 }
 
 /* телефон */
 @media (max-width: 480px) {
-  .page-main  { padding: 18px 14px; }
-  .login      { padding: 26px 18px; border-radius: 14px; }
-  .login__title    { font-size: 22px; }
-  .login__subtitle { font-size: 13px; }
-  .social__list    { gap: 8px; }
-  .social__btn     { padding: 10px 6px; font-size: 11px; }
-  .header-nav      { gap: 12px; }
+  .page-main {
+    padding: 18px 14px;
+  }
+  .login {
+    padding: 26px 18px;
+    border-radius: 14px;
+  }
+  .login__title {
+    font-size: 22px;
+  }
+  .login__subtitle {
+    font-size: 13px;
+  }
+  .social__list {
+    gap: 8px;
+  }
+  .social__btn {
+    padding: 10px 6px;
+    font-size: 11px;
+  }
+  .header-nav {
+    gap: 12px;
+  }
 }
 
 /* ---------- 12. Подсказки под полями ---------- */
@@ -474,7 +648,10 @@ body.snow-off::before {
   font-size: 12px;
   line-height: 1.45;
   color: var(--muted);
-  transition: max-height .3s ease, opacity .25s ease, margin-top .3s ease;
+  transition:
+    max-height 0.3s ease,
+    opacity 0.25s ease,
+    margin-top 0.3s ease;
 }
 
 .field:focus-within .field__hint {
