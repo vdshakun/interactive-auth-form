@@ -3,38 +3,98 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Вход в аккаунт</title>
+  <title>Вход — МойПроект</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="auth">
-    <h1 class="auth__title">Вход в аккаунт</h1>
 
-    <form class="auth__form" id="login-form" novalidate>
-      <label class="field">
-        <span class="field__label">Email</span>
-        <input class="field__input" id="email" name="email" type="email"
-               placeholder="you@example.com" autocomplete="username">
-        <span class="field__error" id="email-error"></span>
-      </label>
+  <!-- ШАПКА -->
+  <header class="page-header">
+    <a class="logo" href="#">Интерактивная форма авторизации</a>
+    <nav class="header-nav" aria-label="Основная навигация">
+      <a class="header-nav__link" href="#">Помощь</a>
+      <a class="header-nav__link" href="#">Регистрация</a>
+    </nav>
+  </header>
 
-      <label class="field">
-        <span class="field__label">Пароль</span>
-        <input class="field__input" id="password" name="password" type="password"
-               placeholder="Минимум 8 символов" autocomplete="current-password">
-        <span class="field__error" id="password-error"></span>
-      </label>
+  <!-- ОСНОВНОЕ СОДЕРЖИМОЕ -->
+  <main class="page-main">
+    <section class="login" aria-labelledby="login-title">
 
-      <label class="checkbox">
-        <input type="checkbox" id="show-password">
-        <span>Показать пароль</span>
-      </label>
+      <h1 class="login__title" id="login-title">Вход в аккаунт</h1>
+      <p class="login__subtitle">Рады видеть вас снова</p>
 
-      <button class="button" type="submit">Войти</button>
-      <p class="auth__status" id="status" role="status"></p>
-    </form>
+      <form class="login__form" action="#" method="post" novalidate>
+
+        <!-- Вход через соцсети -->
+        <fieldset class="social">
+          <legend class="social__legend">Войти через</legend>
+
+          <div class="social__list">
+            <button class="social__btn" type="button" data-provider="google">
+              <span class="social__mark" aria-hidden="true">G</span>
+              <span class="social__label">Google</span>
+            </button>
+
+            <button class="social__btn" type="button" data-provider="vk">
+              <span class="social__mark" aria-hidden="true">VK</span>
+              <span class="social__label">VK</span>
+            </button>
+
+            <button class="social__btn" type="button" data-provider="github">
+              <span class="social__mark" aria-hidden="true">GH</span>
+              <span class="social__label">GitHub</span>
+            </button>
+          </div>
+        </fieldset>
+
+        <p class="login__divider">или</p>
+
+        <!-- Логин -->
+        <div class="field">
+          <label class="field__label" for="login">Логин или e-mail</label>
+          <input class="field__input" type="text" id="login" name="login"
+                 autocomplete="username" required
+                 aria-describedby="login-hint login-error">
+          <p class="field__hint" id="login-hint">От 3 символов: буквы, цифры и символы . _ - Можно ввести e-mail</p>
+          <p class="field__error" id="login-error" role="alert"></p>
+        </div>
+
+        <!-- Пароль -->
+        <div class="field">
+          <label class="field__label" for="password">Пароль</label>
+
+          <div class="field__control">
+            <input class="field__input" type="password" id="password" name="password"
+                   autocomplete="current-password" required
+                   aria-describedby="password-hint password-error">
+            <button class="field__toggle" type="button" id="toggle-password">Показать</button>
+          </div>
+
+          <p class="field__hint" id="password-hint">От 8 символов, обязательно буквы и хотя бы одна цифра</p>
+          <p class="field__error" id="password-error" role="alert"></p>
+        </div>
+
+        <!-- Сохранять сессию -->
+        <div class="check">
+          <input class="check__box" type="checkbox" id="remember" name="remember">
+          <label class="check__label" for="remember">Сохранять сессию</label>
+        </div>
+
+        <button class="login__submit" type="submit">Войти</button>
+
+        <!-- Сюда JS будет выводить сообщения -->
+        <p class="login__message" id="form-message" role="status" aria-live="polite"></p>
+
+      </form>
+    </section>
   </main>
 
-  <script src="script.js"></script>
+  <!-- ПОДВАЛ -->
+  <footer class="page-footer">
+    <p class="page-footer__text">© 2026 Интерактивная форма авторизации. Учебный проект.</p>
+  </footer>
+
+  <script src="script.js" defer></script>
 </body>
 </html>
